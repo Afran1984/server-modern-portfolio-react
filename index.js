@@ -10,9 +10,14 @@ dns.setServers([
 const express = require("express");
 const app = express();
 const cors = require("cors");
+const mongoose = require("mongoose");
 require("dotenv").config(); // add to dot env config
 const port = process.env.PORT || 5000;
-
+// html part
+const path = require("path");
+const os = require("os");
+let requestCount = 0;
+let mongoStatus = "Disconnected";
 
 // middleware
 app.use(cors());
@@ -85,9 +90,70 @@ async function run() {
 run().catch(console.dir);
 
 
-// running show message localhost 5000
+// running show message localhost html
+app.use(express.static(path.join(__dirname, "public")));
 app.get("/", (req, res) => {
-  res.send("Myself Server");
+  res.sendFile(__dirname + "/public/index.html");
+});
+
+mongoose.connect(process.env.MONGODB_URI)
+.then(() => {
+
+    console.log("MongoDB Connected");
+
+    mongoStatus = "Connected";
+
+})
+.catch((err)=>{
+
+    console.log(err);
+
+    mongoStatus = "Disconnected";
+
+});
+
+app.get("/api/system",(req,res)=>{
+
+
+const totalMemory = os.totalmem();
+
+const freeMemory = os.freemem();
+
+const usedMemory = totalMemory-freeMemory;
+
+
+res.json({
+
+    server:"Running",
+
+    ram:(usedMemory/1024/1024).toFixed(2),
+
+    cpu:os.loadavg()[0].toFixed(2),
+
+    uptime:process.uptime(),
+
+    environment:
+    process.env.NODE_ENV || "Development",
+
+    port:port,
+
+
+    mongodb:mongoStatus,
+
+
+    requests:requestCount
+
+
+});
+
+});
+
+app.use((req, res, next) => {
+
+    requestCount++;
+
+    next();
+
 });
 
 

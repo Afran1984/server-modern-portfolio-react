@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js Dashboard</title>
+
+   <link rel="stylesheet" href="/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <header>
+
+        <div>
+            <h1>🚀 Dashboard</h1>
+            <p>Server Running..</p>
+            <p>Server Monitoring</p>
+        </div>
+
+        <div class="badge" id="serverStatus">
+            Loading...
+        </div>
+
+    </header>
+
+    <section class="cards">
+
+        <div class="card">
+
+            <i class="fa-solid fa-memory"></i>
+
+            <h3>RAM Usage</h3>
+
+            <h2 id="ram">Loading...</h2>
+
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-microchip"></i>
+            <h3>CPU Usage</h3>
+            <h2 id="cpu">Loading...</h2>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-clock"></i>
+            <h3>Uptime</h3>
+            <h2 id="uptime">Loading...</h2>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-database"></i>
+            <h3>MongoDB Status</h3>
+            <h2 id="mongodb">
+                Loading...
+            </h2>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Requests</h3>
+            <h2 id="requests">
+                Loading...
+            </h2>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-server"></i>
+            <h3>Environment</h3>
+            <h2 id="env">Loading...</h2>
+        </div>
+
+    </section>
+
+    <section class="logs glass">
+
+        <div class="title">
+            📜 Live Server Logs
+        </div>
+
+        <div class="log-window">
+
+            <p>✔ Server Started</p>
+            <p>✔ MongoDB Connected</p>
+            <p>GET /api/users</p>
+            <p>POST /api/login</p>
+            <p>DELETE /api/items/10</p>
+
+        </div>
+
+    </section>
+
+    <section class="buttons">
+
+        <button class="start">
+            <i class="fa-solid fa-play"></i>
+            Start
+        </button>
+
+        <button class="restart">
+            <i class="fa-solid fa-rotate-right"></i>
+            Restart
+        </button>
+
+        <button class="stop">
+            <i class="fa-solid fa-power-off"></i>
+            Stop
+        </button>
+
+    </section>
+
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
